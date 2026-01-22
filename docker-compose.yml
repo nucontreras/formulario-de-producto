@@ -1,0 +1,50 @@
+version: "3.8"
+
+services:
+  # ===============================
+  # Servicio WEB (PHP + Apache)
+  # ===============================
+  web:
+    # Construye la imagen desde el Dockerfile definido en docker/web/Dockerfile usando la raíz del proyecto.
+    build:
+      context: .            # Contexto de build: raíz del proyecto.
+      dockerfile: docker/web/Dockerfile
+    # Expone el puerto 80 del contenedor en el puerto 8080 del host
+    # Acceso desde el navegador: http://localhost:8080
+    ports:
+      - "8080:80"
+    # Monta los directorios del host dentro del contenedor
+    # Permite desarrollo en caliente (hot reload) sin reconstruir la imagen.
+    volumes:
+      - ./frontend:/var/www/html/frontend
+      - ./backend:/var/www/html/backend
+    # Indica que el contenedor web depende del servicio de base de datos.
+    # Docker iniciará 'db' antes que 'web'.
+    depends_on:
+      - db
+
+  # ===============================
+  # Servicio de Base de Datos (PostgreSQL)
+  # ===============================
+  db:
+    # Imagen oficial de PostgreSQL.
+    image: postgres:15
+    # Variables de entorno para inicializar la base de datos.
+    environment:
+      POSTGRES_DB: productos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    # Volúmenes persistentes.
+    volumes:
+      # Persistencia de datos de PostgreSQL.
+      - pgdata:/var/lib/postgresql/data
+      # Scripts SQL ejecutados automáticamente al crear la base de datos
+      # (schema, datos iniciales, etc.)
+      - ./sql:/docker-entrypoint-initdb.d
+
+# ===============================
+# Definición de volúmenes
+# ===============================
+volumes:
+  # Volumen persistente para los datos de PostgreSQL
+  pgdata:

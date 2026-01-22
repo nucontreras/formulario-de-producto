@@ -1,0 +1,170 @@
+/* =========================
+   Estilos globales
+   ========================= */
+
+/* 
+Configuración base del documento:
+- Se elimina el margen por defecto del navegador
+- Se define tipografía y tamaño base
+- Se aplica un color de fondo neutro para resaltar el formulario
+*/
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: #f4f4f4;
+}
+
+/* =========================
+   Layout principal
+   ========================= */
+
+/* 
+Contenedor de la página:
+- Usa flexbox para centrar el formulario
+  tanto horizontal como verticalmente
+- min-height asegura que ocupe toda la altura visible
+*/
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 
+Tarjeta del formulario:
+- Ancho fijo para mantener consistencia visual
+- Padding interno para separación del contenido
+- Bordes redondeados y sombra sutil para efecto de tarjeta
+*/
+.form-card {
+    background-color: #ffffff;
+    width: 900px;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 2px #00000020;
+}
+
+/* =========================
+   Tipografía
+   ========================= */
+
+/* 
+Título principal del formulario:
+- Centrado horizontal
+- Separación inferior para dar jerarquía visual
+*/
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   Estructura del formulario
+   ========================= */
+
+/* 
+Fila de campos:
+- Usa flexbox para mostrar campos en línea
+- gap define separación uniforme entre columnas
+*/
+.row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* 
+Contenedor individual de cada campo:
+- Flex column para alinear label y control verticalmente
+- flex: 1 permite que los campos ocupen el mismo ancho
+*/
+.field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 
+Etiqueta de los campos:
+- Margen inferior para separar del input
+- Peso de fuente medio para mejor legibilidad
+*/
+label {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* =========================
+   Controles de formulario
+   ========================= */
+
+/* 
+Estilo común para inputs, selects y textarea:
+- Tamaño de fuente consistente
+- Bordes suaves y radios redondeados
+*/
+input,
+select,
+textarea {
+    padding: 8px 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #999;
+}
+
+/* 
+Textarea:
+- Permite redimensionar solo verticalmente
+  para evitar romper el layout horizontal
+*/
+textarea {
+    resize: vertical;
+}
+
+
+/* =========================
+   Grupo de checkboxes
+   ========================= */
+
+/* 
+Contenedor de materiales:
+- Muestra las opciones en línea
+- gap controla separación entre checkboxes
+*/
+.checkbox-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+/* =========================
+   Acciones
+   ========================= */
+
+/* 
+Contenedor del botón:
+- Centra el botón horizontalmente
+- Agrega separación superior respecto al formulario
+*/
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* 
+Botón principal:
+- Color destacado para acción primaria
+- Bordes redondeados y cursor pointer
+*/
+button {
+    background-color: #1aab8a;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}

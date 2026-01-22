@@ -1,0 +1,137 @@
+=====================================
+PROYECTO: FORMULARIO DE PRODUCTOS
+=====================================
+
+Este proyecto corresponde a una aplicación web para la gestión de productos,
+desarrollada con un frontend en HTML, CSS y JavaScript, un backend en PHP y una
+base de datos PostgreSQL. La aplicación se ejecuta utilizando contenedores Docker
+para facilitar su instalación y despliegue.
+
+-------------------------------------
+REQUISITOS PREVIOS
+-------------------------------------
+
+Antes de instalar y ejecutar el proyecto, es necesario contar con:
+
+- Docker
+- Docker Compose
+- Un navegador web moderno (Chrome, Firefox, Edge, etc.)
+
+No es necesario instalar PHP ni PostgreSQL localmente, ya que ambos servicios
+se ejecutan dentro de contenedores Docker.
+
+Por simplicidad, se recomienda descargar e instalar Docker Desktop desde su página oficial: 
+https://www.docker.com/products/docker-desktop/.
+
+-------------------------------------
+TECNOLOGÍAS Y VERSIONES UTILIZADAS
+-------------------------------------
+
+Backend:
+- PHP 8.2
+  Imagen utilizada: php:8.2-apache
+
+Base de datos:
+- PostgreSQL 15
+  Imagen utilizada: postgres:15
+
+Frontend:
+- HTML5
+- CSS3
+- JavaScript (Vanilla JS)
+
+Infraestructura:
+- Docker
+- Docker Compose (versión de archivo 3.8)
+
+-------------------------------------
+ESTRUCTURA GENERAL DEL PROYECTO
+-------------------------------------
+
+- frontend/
+  Contiene los archivos HTML, CSS y JavaScript del formulario.
+
+- backend/
+  Contiene la lógica del backend en PHP (controladores, validadores, repositorios).
+
+- docker/
+  Contiene los Dockerfile necesarios para levantar los servicios.
+
+- sql/
+  Contiene scripts SQL que se ejecutan automáticamente al inicializar la base
+  de datos por primera vez.
+
+- docker-compose.yml
+  Archivo de orquestación de los contenedores.
+
+-------------------------------------
+PASOS DE INSTALACIÓN
+-------------------------------------
+
+1. Clonar o copiar el proyecto en tu máquina local.
+
+2. Abrir una terminal y posicionarse en la raíz del proyecto
+   (donde se encuentra el archivo docker-compose.yml).
+
+3. Construir e iniciar los contenedores ejecutando:
+
+   docker-compose up --build
+
+   Este comando:
+   - Descarga las imágenes necesarias
+   - Construye el contenedor del backend con PHP 8.2
+   - Inicia la base de datos PostgreSQL
+   - Ejecuta automáticamente los scripts SQL iniciales
+
+4. Esperar a que Docker termine de levantar todos los servicios.
+
+-------------------------------------
+ACCESO A LA APLICACIÓN
+-------------------------------------
+
+Una vez levantados los contenedores, la aplicación estará disponible en:
+
+http://localhost:8080
+
+-------------------------------------
+CONFIGURACIÓN DE LA BASE DE DATOS
+-------------------------------------
+
+La base de datos se crea automáticamente con los siguientes parámetros:
+
+- Motor: PostgreSQL
+- Versión: 15
+- Nombre de la base de datos: productos
+- Usuario: postgres
+- Contraseña: postgres
+
+Los datos se almacenan en un volumen Docker, por lo que se conservan
+aunque los contenedores se detengan.
+
+-------------------------------------
+DETENER LA APLICACIÓN
+-------------------------------------
+
+Para detener los contenedores, presiona:
+
+CTRL + C
+
+O bien, desde otra terminal:
+
+docker-compose down
+
+-------------------------------------
+NOTAS IMPORTANTES
+-------------------------------------
+
+- El puerto 8080 del host está mapeado al puerto 80 del contenedor web.
+- Si el puerto 8080 está en uso, puede modificarse en el archivo
+  docker-compose.yml.
+- Los cambios en el frontend o backend se reflejan automáticamente gracias
+  a los volúmenes montados.
+- Si se desea reiniciar completamente la base de datos, se debe eliminar
+  el volumen Docker asociado (pgdata).
+
+-------------------------------------
+FIN DEL ARCHIVO
+-------------------------------------

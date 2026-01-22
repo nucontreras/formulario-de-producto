@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar caracteres especiales (acentos, ñ, etc.) -->
+    <meta charset="UTF-8">
+    <!-- Título de la página -->
+    <title>Formulario de Producto</title>
+    <!-- Hoja de estilos principal del formulario -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- 
+Contenedor principal de la página.
+Se utiliza para centrar el formulario tanto horizontal como verticalmente mediante CSS (layout general).
+-->
+<div class="page-container">
+    <!-- 
+    Tarjeta visual del formulario. 
+    Define el cuadro con bordes redondeados y sombra.
+    -->
+    <div class="form-card">
+        <h1>Formulario de Producto</h1>
+        <!-- 
+        Formulario principal.
+        La validación y el envío NO se realizan mediante submit tradicional, sino a través de JavaScript + AJAX.
+        -->
+        <form id="productForm">
+            <!-- ========================= -->
+            <!-- Fila: Código y Nombre -->
+            <!-- ========================= -->
+            <div class="row">
+                <div class="field">
+                    <label for="codigo">Código</label>
+                    <input type="text" id="codigo">
+                </div>
+
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre">
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- Fila: Bodega y Sucursal -->
+            <!-- ========================= -->
+            <div class="row">
+                <div class="field">
+                    <label for="bodega">Bodega</label>
+                    <select id="bodega">
+                        <option value=""></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="sucursal">Sucursal</label>
+                    <select id="sucursal">
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- Fila: Moneda y Precio -->
+            <!-- ========================= -->
+            <div class="row">
+                <div class="field">
+                    <label for="moneda">Moneda</label>
+                    <select id="moneda">
+                        <option value=""></option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="precio">Precio</label>
+                    <input type="text" id="precio">
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- Materiales del Producto -->
+            <!-- ========================= -->
+            <div class="field">
+                <label>Material del Producto</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="materiales[]" value="Plástico"> Plástico</label>
+                    <label><input type="checkbox" name="materiales[]" value="Metal"> Metal</label>
+                    <label><input type="checkbox" name="materiales[]" value="Madera"> Madera</label>
+                    <label><input type="checkbox" name="materiales[]" value="Vidrio"> Vidrio</label>
+                    <label><input type="checkbox" name="materiales[]" value="Textil"> Textil</label>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- Descripción del Producto -->
+            <!-- ========================= -->
+            <div class="field">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" rows="4"></textarea>
+            </div>
+
+            <!-- ========================= -->
+            <!-- Acciones -->
+            <!-- ========================= -->
+            <div class="actions">
+                <!-- 
+                Botón de guardado:
+                - type="button" para evitar submit automático
+                - Ejecuta flujo completo de validación + AJAX
+                -->
+                <button type="button" onclick="guardarProducto()">
+                    Guardar Producto
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- 
+Script principal del frontend:
+- Maneja validaciones
+- Carga dinámica de selects
+- Envío AJAX al backend
+Parámetro ?v=1 usado para evitar cache del navegador
+-->
+<script src="js/validations.js?v=1"></script>
+<script src="js/api.js?v=1"></script>
+<script src="js/script.js?v=1"></script>
+</body>
+</html>
